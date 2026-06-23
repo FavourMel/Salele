@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap');
+
+:root {
+  /* Brand Luxury Colors */
+  --color-gold-light: #c4a06a;
+  --color-gold-dark: #b5754f;
+  --color-gold-gradient: linear-gradient(135deg, #c4a06a 0%, #b5754f 100%);
+  --color-gold-glow: rgba(196, 160, 106, 0.15);
+  --color-gold-glow-hover: rgba(196, 160, 106, 0.3);
+  
+  /* Neutral Palette */
+  --color-bg-dark: #0a0a0c;
+  --color-bg-darker: #050506;
+  --color-bg-card: #121215;
+  --color-text-primary: #f5f5f7;
+  --color-text-secondary: #c8c8cc;
+  --color-text-muted: #8e8e93;
+  --color-border: rgba(196, 160, 106, 0.2);
+  --color-border-hover: rgba(196, 160, 106, 0.4);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Animation and Transitions */
+  --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-medium: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-light);
+}
+
+/* Common Typography & Layout Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Elegant Text Selection */
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-bg-darker);
+}
+
+/* Luxury Sections Layout */
+.section {
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section__kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.section__title {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary);
+}
+
+.section__separator {
+  height: 1px;
+  width: 80px;
+  background: var(--color-gold-gradient);
+  margin: 1.5rem auto 0;
+  opacity: 0.6;
+}
+
+/* Experience Section Details */
+.experience-sec {
+  background-color: var(--color-bg-dark);
+}
+
+.experience__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.experience__card {
+  background: var(--color-bg-card);
+  padding: 3.5rem 2.5rem;
+  border: 1px solid rgba(196, 160, 106, 0.08);
+  transition: var(--transition-medium);
+  position: relative;
+}
+
+.experience__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-gold-light);
+  opacity: 0;
+  transition: var(--transition-medium);
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+.experience__card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.experience__card:hover::before {
+  opacity: 0.3;
+  transform: scale(1);
+}
+
+.experience__card-icon {
+  color: var(--color-gold-light);
+  margin-bottom: 1.8rem;
+}
+
+.experience__card-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.experience__card-text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Services Grid Details */
+.services-sec {
+  background-color: var(--color-bg-darker);
+  border-top: 1px solid rgba(196, 160, 106, 0.1);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.services__item {
+  background: var(--color-bg-card);
+  overflow: hidden;
+  border: 1px solid rgba(196, 160, 106, 0.05);
+  transition: var(--transition-medium);
+}
+
+.services__item-img-wrapper {
+  height: 320px;
+  overflow: hidden;
+  position: relative;
+}
+
+.services__item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services__item:hover .services__item-img {
+  transform: scale(1.1) rotate(1deg);
+}
+
+.services__item-info {
+  padding: 2rem 1.8rem;
+  text-align: left;
+}
+
+.services__item-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  color: var(--color-text-primary);
+  transition: var(--transition-fast);
+}
+
+.services__item:hover .services__item-title {
+  color: var(--color-gold-light);
+}
+
+.services__item-desc {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Contact / Footer Section Details */
+.contact-sec {
+  background-color: var(--color-bg-darker);
+  padding: 6rem 2rem 3rem;
+  border-top: 1px solid rgba(196, 160, 106, 0.1);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  align-items: center;
+}
+
+.contact__logo {
+  font-size: 2.2rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  background: var(--color-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.2rem;
+}
+
+.contact__desc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact__item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  font-weight: 300;
+}
+
+.contact__icon {
+  color: var(--color-gold-light);
+}
+
+.contact__footer {
+  text-align: center;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(196, 160, 106, 0.08);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* Media Queries for Below the Fold Content */
+@media (max-width: 992px) {
+  .section {
+    padding: 6rem 1.5rem;
+  }
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .section__title {
+    font-size: 2.5rem;
+  }
+}
+
